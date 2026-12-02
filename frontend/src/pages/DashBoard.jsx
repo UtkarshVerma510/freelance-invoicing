@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext"
 import axiosInstance from "../api/axiosInstance";
 
@@ -25,6 +25,13 @@ export default function DashBoard(){
     return (<>
         <p>{user.username}, Welcome to DashBoard! </p>
         <button onClick={handleLogout}>Logout</button>
+        {user.role==="freelancer" &&(
+            <>
+                <Link to="/proposals/new">Create Proposal</Link>
+                <Link to="/proposals/sent">My Proposal</Link>
+            </>
+        )}
+        {user.role === "client" && <Link to="/proposals/received">Received proposals</Link>}
         </>
     )
 }

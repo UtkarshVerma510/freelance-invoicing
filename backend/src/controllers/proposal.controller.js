@@ -53,7 +53,7 @@ const getMyProposal = async (req,res)=>{
     try {
         const freelancerId = req.user.userId;
     
-        const proposals = await Proposal.find({freelancerId});
+        const proposals = await Proposal.find({freelancerId}).populate("clientId", "username email");
     
         return res.status(200).json({
             message: "Proposal fetched successfully.",
@@ -70,7 +70,7 @@ const getMyProposal = async (req,res)=>{
 const getRecievedProposals = async (req, res) =>{
         try {
             const clientId = req.user.userId;
-            const recievedProposals = await Proposal.find({clientId});
+            const recievedProposals = await Proposal.find({clientId}).populate("freelancerId", "username email");
 
             return res.status(200).json({
                 message: "Recieved client proposal.",

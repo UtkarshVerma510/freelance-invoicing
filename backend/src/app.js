@@ -12,7 +12,9 @@ app.use(cookieParser());
 
 const userRoutes = require("./routes/user.route");
 const proposalRoutes = require("./routes/proposal.route")
+const invoiceRoutes = require("./routes/invoice.route")
 
+app.use("/api/invoices", invoiceRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/proposals", proposalRoutes)
 
